@@ -13,7 +13,7 @@ cat >"$FAKE/rtk" <<'SH'
 #!/bin/sh
 [ "$1 $2" = "hook claude" ] || exit 2
 IN=$(cat); printf %s "$IN" >"$RTK_SEEN"
-echo "$IN" | jq -c '
+printf '%s\n' "$IN" | jq -c '
   {Bash:"stdout", Grep:"content", WebFetch:"result"}[.tool_name] as $k
   | if $k == null or ((.tool_response[$k] // "") | length) <= 500 then empty
     else {hookSpecificOutput:{hookEventName:"PostToolUse",updatedToolOutput:(.tool_response | .[$k] = "COMPRESSED")}} end'

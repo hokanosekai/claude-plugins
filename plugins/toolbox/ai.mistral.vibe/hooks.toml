@@ -1,0 +1,70 @@
+# Vibe-native hooks for the toolbox plugin.
+#
+# Vibe does not run the Claude Code hooks in hooks/hooks.json: they speak
+# Claude's protocol (exit 2 to block, camelCase fields). Each entry below runs
+# the same script through ai.mistral.vibe/hooks/vibe-shim.sh, which translates
+# the payload and the response both ways. Claude Code keeps using hooks.json.
+#
+# pre_tool order is deliberate and differs from hooks.json:
+#   1. protect-secrets   — deny first, so a blocked command is never rewritten
+#   2. rtk-rewrite       — rewrite the raw command (rtk declines wrapped ones)
+#   3. redact-bash-output — wrap last, so redaction sees the rewritten command
+# Claude Code runs redact before rtk, which makes rtk decline every command.
+#
+# PreCompact has no Vibe equivalent and is not ported.
+
+[[hooks]]
+name = "toolbox-session-context"
+type = "session_start"
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" session_start \"${PLUGIN_ROOT}/hooks/session-start.sh\""
+timeout = 30.0
+description = "Inject ghq repos, stacks and environment context at session start."
+
+[[hooks]]
+name = "toolbox-protect-secrets"
+type = "pre_tool"
+match = 're:file_system\.(read_file|write_file|edit)|file_system\.bash|process\.start'
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" pre_tool \"${PLUGIN_ROOT}/hooks/protect-secrets.sh\""
+timeout = 30.0
+strict = true
+description = "Block reads, edits and shell access to secret files and directories."
+
+[[hooks]]
+name = "toolbox-rtk-rewrite"
+type = "pre_tool"
+match = 're:file_system\.bash|process\.start'
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" pre_tool \"${PLUGIN_ROOT}/hooks/rtk-rewrite.sh\""
+timeout = 30.0
+description = "Rewrite shell commands to rtk prefixes for token savings."
+
+[[hooks]]
+name = "toolbox-redact-output"
+type = "pre_tool"
+match = 're:file_system\.bash|process\.start'
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" pre_tool \"${PLUGIN_ROOT}/hooks/redact-bash-output.sh\""
+timeout = 30.0
+description = "Wrap shell commands so secrets are redacted from their output."
+
+[[hooks]]
+name = "toolbox-auto-format"
+type = "post_tool"
+match = 're:file_system\.(edit|write_file)'
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" post_tool \"${PLUGIN_ROOT}/hooks/auto-format.sh\""
+timeout = 60.0
+description = "Run the matching formatter on edited files."
+
+[[hooks]]
+name = "toolbox-stop-snapshot"
+type = "post_agent"
+match = "main"
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" post_agent \"${PLUGIN_ROOT}/hooks/stop.sh\""
+timeout = 30.0
+description = "Persist the session snapshot and report pending items before close."
+
+[[hooks]]
+name = "toolbox-validate-config"
+type = "post_agent"
+match = "main"
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" post_agent \"${PLUGIN_ROOT}/hooks/validate-config.sh\""
+timeout = 30.0
+description = "Check shell and JSON config syntax before the session closes."

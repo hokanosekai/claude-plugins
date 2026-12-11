@@ -1,0 +1,23 @@
+{
+  "core-vault": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@hokanosekai/core-vault-mcp@0.1.0"
+    ],
+    "env": {
+      "VAULT_PATH": "${user_config.vault_path}",
+      "VAULT_PROFILE": "${CLAUDE_PLUGIN_DATA}/vault-profile.json"
+    }
+  },
+  "daily-vault": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@hokanosekai/daily-vault-mcp@0.1.0"
+    ],
+    "env": {
+      "VAULT_PATH": "${user_config.vault_path}"
+    }
+  }
+}

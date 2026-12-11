@@ -1,0 +1,54 @@
+{
+  "name": "toolbox",
+  "version": "0.9.0",
+  "description": "General-purpose skills, hooks and agents: code audit, secrets guard, token-saving command rewrites.",
+  "author": {
+    "name": "Hokanosekai",
+    "url": "https://github.com/hokanosekai"
+  },
+  "repository": "https://github.com/hokanosekai/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "hooks",
+    "agents",
+    "workflow",
+    "security"
+  ],
+  "userConfig": {
+    "ghq_root": {
+      "type": "directory",
+      "title": "ghq root",
+      "description": "Root of your code checkouts (ghq layout: <root>/github.com/<owner>/<repo>). Used by the session-start domain detection.",
+      "default": "~/ghq"
+    },
+    "secrets_globs": {
+      "type": "string",
+      "title": "Protected paths",
+      "description": "Extra path patterns the secrets guard refuses to read, edit or print. .secrets/, .env* and SSH keys are always protected.",
+      "multiple": true
+    },
+    "voice_profile": {
+      "type": "file",
+      "title": "Voice profile",
+      "description": "Optional. Path to a note describing who you are and how you write (tone, structure, red lines). Read by the writing-voice skill before drafting prose for someone else."
+    },
+    "voice_rules_en": {
+      "type": "file",
+      "title": "English voice rules",
+      "description": "Optional. Path to extra rules for English texts, read by the writing-voice skill after the profile and winning over it on conflict."
+    },
+    "block_ai_trailer": {
+      "type": "boolean",
+      "title": "Block AI trailers in commits",
+      "description": "Deny git commit, gh pr create and gh pr edit whose message carries an AI attribution (session trailer, Claude co-author line, \"Generated with Claude Code\").",
+      "default": false
+    },
+    "stop_git_check": {
+      "type": "string",
+      "title": "Dirty repo check at session close",
+      "description": "What the Stop hook does when the repo has uncommitted changes: off (nothing), ask (report them and ask what to do), commit (tell Claude to stage and commit its own changes, asking only for the rest).",
+      "default": "off"
+    }
+  }
+}

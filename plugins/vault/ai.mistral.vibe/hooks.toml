@@ -1,0 +1,37 @@
+# Vibe-native hooks for the vault plugin.
+#
+# Vibe does not run the Claude Code hooks in hooks/hooks.json: they speak
+# Claude's protocol (exit 2 to block, camelCase fields). Each entry below runs
+# the same script through ai.mistral.vibe/hooks/vibe-shim.sh, which translates
+# the payload and the response both ways. Claude Code keeps using hooks.json.
+
+[[hooks]]
+name = "vault-session-context"
+type = "session_start"
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" session_start \"${PLUGIN_ROOT}/hooks/session-start.sh\""
+timeout = 30.0
+description = "Inject vault path, inbox count and profile context at session start."
+
+[[hooks]]
+name = "vault-lint"
+type = "post_tool"
+match = 're:file_system\.(edit|write_file)'
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" post_tool \"${PLUGIN_ROOT}/hooks/vault-lint.sh\""
+timeout = 60.0
+description = "Lint frontmatter and tags on edited vault notes; block on violations."
+
+[[hooks]]
+name = "vault-qmd-embed"
+type = "post_tool"
+match = 're:file_system\.(edit|write_file)|mcp_(daily_vault|veille_vault)\..*'
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" post_tool \"${PLUGIN_ROOT}/hooks/qmd-embed.sh\""
+timeout = 30.0
+description = "Re-index the vault in qmd after writes, debounced."
+
+[[hooks]]
+name = "vault-stop-inbox"
+type = "post_agent"
+match = "main"
+command = "\"${PLUGIN_ROOT}/ai.mistral.vibe/hooks/vibe-shim.sh\" post_agent \"${PLUGIN_ROOT}/hooks/stop.sh\""
+timeout = 30.0
+description = "Ask the agent to triage pending inbox notes before the session closes."

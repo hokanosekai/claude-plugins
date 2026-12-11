@@ -1,0 +1,34 @@
+{
+  "description": "Vault hooks: session context, frontmatter lint, qmd re-index, inbox check at stop.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/vault-lint.sh\"" },
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/qmd-embed.sh\"" }
+        ]
+      },
+      {
+        "matcher": "mcp__(plugin_[^_]+_)?(daily-vault|veille-vault)__.*",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/qmd-embed.sh\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/stop.sh\"" }
+        ]
+      }
+    ]
+  }
+}

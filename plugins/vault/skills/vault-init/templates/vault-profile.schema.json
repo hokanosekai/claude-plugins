@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vault-profile",
+  "description": "Conventions of one vault. Written by /vault-init to ${CLAUDE_PLUGIN_DATA}/vault-profile.json.",
+  "type": "object",
+  "required": [
+    "generated",
+    "version",
+    "folders",
+    "frontmatter",
+    "types",
+    "tagPrefixes",
+    "links",
+    "capabilities"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "generated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "version": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "folders": {
+      "type": "object",
+      "description": "Top-level folder per role. A null value means the vault has no such folder.",
+      "required": [
+        "inbox",
+        "knowledge",
+        "projects",
+        "journal",
+        "archive",
+        "hub"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "inbox": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "knowledge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "projects": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "journal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "archive": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hub": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assets": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "templates": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "frontmatter": {
+      "type": "object",
+      "required": [
+        "required",
+        "recommended"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "formats": {
+          "type": "object",
+          "description": "Global field to value format (YYYY-MM-DD is reported as date), observed.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "typeAliases": {
+      "type": "object",
+      "description": "Deprecated type to canonical type. Every value must be in types.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "otherFolders": {
+      "type": "array",
+      "description": "Top-level folders acknowledged at init that play none of the six roles. Used by --rescan to spot new folders.",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "tagPrefixes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "links": {
+      "enum": [
+        "markdown",
+        "wikilink"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "qmd",
+        "rg",
+        "dataview"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "qmd": {
+          "type": "boolean"
+        },
+        "rg": {
+          "type": "boolean"
+        },
+        "dataview": {
+          "type": "boolean"
+        }
+      }
+    },
+    "perType": {
+      "type": "object",
+      "description": "Per type: fields required (>= 90 % of notes) and recommended (40 to 90 %), beyond the global ones. formats maps a field to YYYY-MM-DD, list or string.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "required",
+          "recommended"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "required": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "recommended": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "formats": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "prefixVocab": {
+      "type": "object",
+      "description": "Observed example values per reserved tag prefix.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "structure": {
+      "type": "array",
+      "description": "Observed structure rules. Each carries the evidence it was derived from.",
+      "items": {
+        "type": "object",
+        "required": [
+          "folder",
+          "rule",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rule": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "index",
+              "depth",
+              "subtree",
+              "hub",
+              "journal",
+              "templates"
+            ]
+          }
+        }
+      }
+    },
+    "maxDepth": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Deepest observed folder level below a top-level folder (floor 3)."
+    },
+    "hubs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "namePattern": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dataview": {
+          "type": "boolean"
+        }
+      }
+    },
+    "journal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "daily": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weekly": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "typeField": {
+      "type": "string",
+      "description": "Frontmatter key that holds the note type. Detected, default type."
+    },
+    "createdField": {
+      "type": "string",
+      "description": "Frontmatter key that holds the creation date. Detected, default created."
+    },
+    "tagsPolicy": {
+      "enum": [
+        "frontmatter-only",
+        "mixed"
+      ]
+    },
+    "tagStyle": {
+      "enum": [
+        "kebab",
+        "mixed"
+      ]
+    },
+    "filenameStyle": {
+      "enum": [
+        "kebab",
+        "spaces",
+        "mixed"
+      ]
+    },
+    "archiveMirrorsRoot": {
+      "type": "boolean",
+      "description": "True when the archive keeps the original path of archived notes."
+    }
+  }
+}

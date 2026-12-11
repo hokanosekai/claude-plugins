@@ -1,0 +1,79 @@
+{
+  "name": "veille",
+  "version": "0.1.1",
+  "description": "Daily intelligence: catch up missed days, score items against your profile and vault, dig the relevant ones into knowledge notes.",
+  "author": {
+    "name": "Hokanosekai",
+    "url": "https://github.com/hokanosekai"
+  },
+  "repository": "https://github.com/hokanosekai/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "rss",
+    "veille",
+    "news",
+    "intelligence",
+    "obsidian"
+  ],
+  "dependencies": [
+    "vault"
+  ],
+  "userConfig": {
+    "vault_path": {
+      "type": "directory",
+      "title": "Vault path",
+      "description": "Root folder of your Obsidian vault. Same value as the vault plugin.",
+      "required": true
+    },
+    "veille_profile": {
+      "type": "string",
+      "title": "Relevance profile",
+      "description": "Path of the relevance profile note, relative to the vault. Written by /veille-init.",
+      "default": "veille-profile.md"
+    },
+    "db_path": {
+      "type": "string",
+      "title": "Database path",
+      "description": "SQLite file shared by the MCP server, the fetch timer and the second-opinion script.",
+      "default": "~/.local/share/veille/veille.db"
+    },
+    "typesafe_key": {
+      "type": "string",
+      "title": "TypeSafe API key",
+      "description": "Optional. Enables the Jev second opinion on scoring. Stored in the secure credential store.",
+      "sensitive": true
+    },
+    "jev_min_confidence": {
+      "type": "number",
+      "title": "Jev divergence threshold",
+      "description": "Divergences below this confidence are counted, not listed.",
+      "default": 0.7,
+      "min": 0,
+      "max": 1
+    },
+    "fetch_schedule": {
+      "type": "string",
+      "title": "Fetch schedule",
+      "description": "systemd OnCalendar expression for the background fetch timer.",
+      "default": "*-*-* 07,13,19:00:00"
+    },
+    "typesafe_api_url": {
+      "type": "string",
+      "title": "TypeSafe API URL",
+      "description": "Base URL of the System One API. Default TypeSafe; a LiteLLM proxy (e.g. https://litellm.example.com) also serves /v1/systemone, then typesafe_key is a LiteLLM virtual key.",
+      "default": "https://api.typesafe.ai"
+    },
+    "jev_model": {
+      "type": "string",
+      "title": "Jev model",
+      "description": "Model name sent to System One: jev-latest on TypeSafe, typesafe/jev-latest behind LiteLLM.",
+      "default": "jev-latest"
+    },
+    "qmd_collection": {
+      "type": "string",
+      "title": "qmd collection",
+      "description": "Name of the qmd collection indexing the vault. Same value as the vault plugin. Ignored when qmd is not installed.",
+      "default": "vault"
+    }
+  }
+}

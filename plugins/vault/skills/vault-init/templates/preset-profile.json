@@ -1,0 +1,117 @@
+{
+  "frontmatter": {
+    "required": [
+      "title",
+      "created",
+      "type",
+      "tags"
+    ],
+    "recommended": [
+      "description",
+      "updated"
+    ],
+    "formats": {
+      "title": "string",
+      "created": "date",
+      "updated": "date",
+      "tags": "list",
+      "description": "string"
+    }
+  },
+  "types": {
+    "closed": [
+      "knowledge",
+      "log",
+      "project",
+      "person",
+      "personal",
+      "hub"
+    ],
+    "tail": {}
+  },
+  "tagPrefixes": {
+    "reserved": [
+      "status",
+      "topic",
+      "tool",
+      "lang",
+      "concept"
+    ],
+    "tail": {}
+  },
+  "folders": {
+    "ownership": [
+      {
+        "name": "inbox",
+        "notes": 0,
+        "description": "Uncategorized captures, pending triage"
+      },
+      {
+        "name": "knowledge",
+        "notes": 0,
+        "description": "Atomic knowledge notes by domain"
+      },
+      {
+        "name": "projects",
+        "notes": 0,
+        "description": "Active projects, one subfolder each"
+      },
+      {
+        "name": "journal",
+        "notes": 0,
+        "description": "Daily and weekly logs"
+      },
+      {
+        "name": "archive",
+        "notes": 0,
+        "description": "Completed or obsolete notes, original path preserved"
+      }
+    ],
+    "roles": {
+      "inbox": "inbox",
+      "knowledge": "knowledge",
+      "projects": "projects",
+      "journal": "journal",
+      "archive": "archive",
+      "hub": null,
+      "assets": null,
+      "templates": null
+    }
+  },
+  "links": {
+    "preferred": "markdown"
+  },
+  "typeField": "type",
+  "createdField": "created",
+  "tagsPolicy": "frontmatter-only",
+  "tagStyle": "kebab",
+  "filenameStyle": "kebab",
+  "archiveMirrorsRoot": true,
+  "descriptions": {
+    "types": {
+      "knowledge": "Atomic knowledge note (concept, technique, reference)",
+      "log": "Journal entry (daily, weekly)",
+      "project": "Active project with its own folder",
+      "person": "Contact",
+      "personal": "Personal admin",
+      "hub": "Map of content or dashboard",
+      "issue": "Tracked issue or task",
+      "course": "Course material",
+      "company": "Company or organisation",
+      "spec": "Technical specification",
+      "plan": "Implementation plan",
+      "note": "General note",
+      "area": "Ongoing area of responsibility",
+      "resource": "Reference material"
+    },
+    "prefixes": {
+      "status": "Lifecycle state",
+      "topic": "Broad interest area",
+      "tool": "Tool, framework or library",
+      "lang": "Programming language",
+      "concept": "Domain concept",
+      "area": "Area of responsibility",
+      "src": "Source of the note"
+    }
+  }
+}

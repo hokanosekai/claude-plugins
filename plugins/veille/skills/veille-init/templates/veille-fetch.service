@@ -1,0 +1,8 @@
+[Unit]
+Description=Veille RSS fetch
+
+[Service]
+Type=oneshot
+ExecStart={{fetch_cmd}}
+Environment=VAULT_PATH={{vault_path}}
+Environment=VEILLE_DB_PATH={{db_path}}

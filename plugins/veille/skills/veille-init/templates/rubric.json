@@ -1,0 +1,22 @@
+{
+  "_comment": "Distilled relevance rubric sent to the second-opinion scorer. Written by /veille-init from the interview. No name, city, school, employer or job target: only terrain and tier definitions.",
+  "version": 1,
+  "terrain": ["{{terrain_item}}"],
+  "tiers": {
+    "haute": {
+      "definition": "{{haute_definition}}",
+      "examples": ["{{haute_example}}"]
+    },
+    "moyenne": {
+      "definition": "{{moyenne_definition}}",
+      "examples": ["{{moyenne_example}}"]
+    },
+    "basse": {
+      "definition": "{{basse_definition}}",
+      "examples": ["{{basse_example}}"]
+    }
+  },
+  "counterExamples": [
+    { "title": "{{counter_title}}", "pertinence": "basse", "why": "{{counter_why}}" }
+  ]
+}

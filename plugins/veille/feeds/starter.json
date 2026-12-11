@@ -1,0 +1,476 @@
+{
+  "themes": {
+    "c-systems": {
+      "label": "C and systems",
+      "feeds": [
+        {
+          "name": "LLVM Blog",
+          "url": "https://blog.llvm.org/index.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "GCC Releases",
+          "url": "https://github.com/gcc-mirror/gcc/tags.atom",
+          "lang": "en",
+          "kind": "releases"
+        },
+        {
+          "name": "Embedded Artistry",
+          "url": "https://embeddedartistry.com/feed/",
+          "lang": "en",
+          "kind": "blog"
+        }
+      ]
+    },
+    "rust": {
+      "label": "Rust",
+      "feeds": [
+        {
+          "name": "Rust Blog",
+          "url": "https://blog.rust-lang.org/feed.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Inside Rust",
+          "url": "https://blog.rust-lang.org/inside-rust/feed.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "RustSec Advisories",
+          "url": "https://rustsec.org/feed.xml",
+          "lang": "en",
+          "kind": "advisory"
+        },
+        {
+          "name": "This Week in Rust",
+          "url": "https://this-week-in-rust.org/atom.xml",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Rust Releases",
+          "url": "https://github.com/rust-lang/rust/releases.atom",
+          "lang": "en",
+          "kind": "releases"
+        }
+      ]
+    },
+    "go": {
+      "label": "Go",
+      "feeds": [
+        {
+          "name": "Golang Weekly",
+          "url": "https://cprss.s3.amazonaws.com/golangweekly.com.xml",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Go Blog",
+          "url": "https://go.dev/blog/feed.atom",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Go Releases",
+          "url": "https://github.com/golang/go/releases.atom",
+          "lang": "en",
+          "kind": "releases"
+        }
+      ]
+    },
+    "linux-kernel": {
+      "label": "Linux kernel",
+      "feeds": [
+        {
+          "name": "Phoronix Linux Kernel",
+          "url": "https://www.phoronix.com/rss.php",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Kernel.org Releases",
+          "url": "https://www.kernel.org/feeds/kdist.xml",
+          "lang": "en",
+          "kind": "releases"
+        },
+        {
+          "name": "Linux Foundation Blog",
+          "url": "https://www.linuxfoundation.org/blog/rss.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "LWN.net Headlines",
+          "url": "https://lwn.net/headlines/rss",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Kernel Newbies",
+          "url": "https://kernelnewbies.org/FrontPage?action=rss_rc",
+          "lang": "en",
+          "kind": "news"
+        }
+      ]
+    },
+    "kubernetes-devops": {
+      "label": "Kubernetes and DevOps",
+      "feeds": [
+        {
+          "name": "CNCF Blog",
+          "url": "https://www.cncf.io/feed/",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Kubernetes Blog",
+          "url": "https://kubernetes.io/feed.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "HashiCorp Blog",
+          "url": "https://www.hashicorp.com/blog/feed.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Docker Blog",
+          "url": "https://www.docker.com/blog/feed/",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Kubernetes Releases",
+          "url": "https://github.com/kubernetes/kubernetes/releases.atom",
+          "lang": "en",
+          "kind": "releases"
+        },
+        {
+          "name": "Cilium Blog",
+          "url": "https://cilium.io/blog/rss.xml",
+          "lang": "en",
+          "kind": "blog"
+        }
+      ]
+    },
+    "supply-chain": {
+      "label": "Supply chain security",
+      "feeds": [
+        {
+          "name": "GitHub Security Blog",
+          "url": "https://github.blog/security/feed/",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "OpenSSF Blog",
+          "url": "https://openssf.org/feed/",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Socket Blog",
+          "url": "https://socket.dev/api/blog/feed.atom",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Sonatype Blog",
+          "url": "https://www.sonatype.com/blog/rss.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Snyk Blog",
+          "url": "https://snyk.io/blog/feed/",
+          "lang": "en",
+          "kind": "blog"
+        }
+      ]
+    },
+    "security-advisories": {
+      "label": "Security advisories and news",
+      "feeds": [
+        {
+          "name": "CERT-FR Alertes",
+          "url": "https://www.cert.ssi.gouv.fr/alerte/feed/",
+          "lang": "fr",
+          "kind": "advisory"
+        },
+        {
+          "name": "CISA Alerts",
+          "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+          "lang": "en",
+          "kind": "advisory"
+        },
+        {
+          "name": "CERT-FR Avis",
+          "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
+          "lang": "fr",
+          "kind": "advisory"
+        },
+        {
+          "name": "Krebs on Security",
+          "url": "https://krebsonsecurity.com/feed/",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/feed/",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://feeds.feedburner.com/TheHackersNews",
+          "lang": "en",
+          "kind": "news"
+        }
+      ]
+    },
+    "cve": {
+      "label": "CVE and vulnerability research",
+      "feeds": [
+        {
+          "name": "Exploit-DB",
+          "url": "https://www.exploit-db.com/rss.xml",
+          "lang": "en",
+          "kind": "advisory"
+        },
+        {
+          "name": "oss-security",
+          "url": "https://seclists.org/rss/oss-sec.rss",
+          "lang": "en",
+          "kind": "advisory"
+        },
+        {
+          "name": "Full Disclosure",
+          "url": "https://seclists.org/rss/fulldisclosure.rss",
+          "lang": "en",
+          "kind": "advisory"
+        },
+        {
+          "name": "Project Zero",
+          "url": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Zero Day Initiative",
+          "url": "https://www.zerodayinitiative.com/rss/published/",
+          "lang": "en",
+          "kind": "advisory"
+        }
+      ]
+    },
+    "pentest-web": {
+      "label": "Pentest and web security",
+      "feeds": [
+        {
+          "name": "Assetnote Research",
+          "url": "https://www.assetnote.io/resources/research/rss.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Detectify Labs",
+          "url": "https://labs.detectify.com/feed/",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Orange Tsai",
+          "url": "https://blog.orange.tw/atom.xml",
+          "lang": "en",
+          "kind": "blog"
+        }
+      ]
+    },
+    "ai-llm-applied": {
+      "label": "Applied AI and LLM",
+      "feeds": [
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/atom/everything/",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/news/rss.xml",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Google DeepMind Blog",
+          "url": "https://deepmind.google/blog/rss.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/feed.xml",
+          "lang": "en",
+          "kind": "blog"
+        },
+        {
+          "name": "Latent Space",
+          "url": "https://www.latent.space/feed",
+          "lang": "en",
+          "kind": "blog"
+        }
+      ]
+    },
+    "opensource-releases": {
+      "label": "Open source releases",
+      "feeds": [
+        {
+          "name": "GitHub Changelog",
+          "url": "https://github.blog/changelog/feed/",
+          "lang": "en",
+          "kind": "releases"
+        },
+        {
+          "name": "It's FOSS",
+          "url": "https://itsfoss.com/feed/",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Fish Shell Releases",
+          "url": "https://github.com/fish-shell/fish-shell/releases.atom",
+          "lang": "en",
+          "kind": "releases"
+        },
+        {
+          "name": "Neovim Releases",
+          "url": "https://github.com/neovim/neovim/releases.atom",
+          "lang": "en",
+          "kind": "releases"
+        }
+      ]
+    },
+    "geopolitics": {
+      "label": "Geopolitics",
+      "feeds": [
+        {
+          "name": "Le Monde International",
+          "url": "https://www.lemonde.fr/international/rss_full.xml",
+          "lang": "fr",
+          "kind": "news"
+        },
+        {
+          "name": "France 24 Monde",
+          "url": "https://www.france24.com/fr/rss",
+          "lang": "fr",
+          "kind": "news"
+        },
+        {
+          "name": "BBC World",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/xml/rss/all.xml",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Foreign Policy",
+          "url": "https://foreignpolicy.com/feed/",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "RFI Monde",
+          "url": "https://www.rfi.fr/fr/rss",
+          "lang": "fr",
+          "kind": "news"
+        }
+      ]
+    },
+    "business-tech": {
+      "label": "Business and tech press",
+      "feeds": [
+        {
+          "name": "Ars Technica",
+          "url": "https://feeds.arstechnica.com/arstechnica/index",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Numerama",
+          "url": "https://www.numerama.com/feed/",
+          "lang": "fr",
+          "kind": "news"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/headlines.atom",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Next (ex INpact)",
+          "url": "https://next.ink/feed/",
+          "lang": "fr",
+          "kind": "news"
+        },
+        {
+          "name": "Stratechery",
+          "url": "https://stratechery.com/feed/",
+          "lang": "en",
+          "kind": "news"
+        }
+      ]
+    },
+    "space": {
+      "label": "Space",
+      "feeds": [
+        {
+          "name": "ESA Top News",
+          "url": "https://www.esa.int/rssfeed/TopNews",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Futura Espace",
+          "url": "https://www.futura-sciences.com/rss/espace/actualites.xml",
+          "lang": "fr",
+          "kind": "news"
+        },
+        {
+          "name": "NASA Breaking News",
+          "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "SpaceNews",
+          "url": "https://spacenews.com/feed/",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Ars Technica Space",
+          "url": "https://arstechnica.com/space/feed/",
+          "lang": "en",
+          "kind": "news"
+        },
+        {
+          "name": "Planetary Society",
+          "url": "https://www.planetary.org/rss/articles",
+          "lang": "en",
+          "kind": "blog"
+        }
+      ]
+    }
+  }
+}

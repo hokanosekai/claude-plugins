@@ -1,0 +1,23 @@
+{
+  "_comment": "Patterns (JavaScript regex source, matched case-insensitively against item titles) that flag an item as security-relevant. Generic defaults. /veille-init appends one pattern per declared tool or language release.",
+  "version": 1,
+  "critical": [
+    "\\bCVE-\\d{4}-\\d{4,}\\b",
+    "\\b(zero[- ]day|0[- ]day)\\b",
+    "\\bactively exploited\\b",
+    "\\bin the wild\\b",
+    "\\b(remote code execution|RCE)\\b",
+    "\\bCISA KEV\\b"
+  ],
+  "high": [
+    "\\b(privilege escalation|LPE)\\b",
+    "\\b(supply[- ]chain (attack|compromise))\\b",
+    "\\b(backdoor|malicious package|typosquat\\w*)\\b",
+    "\\b(security (advisory|update|release|fix))\\b",
+    "\\b(authentication bypass|auth bypass)\\b",
+    "\\b(sandbox escape|container escape)\\b"
+  ],
+  "release": [
+    "{{release_pattern}}"
+  ]
+}

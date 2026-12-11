@@ -1,0 +1,43 @@
+{
+  "name": "vault",
+  "version": "0.1.1",
+  "description": "Run an Obsidian vault from Claude Code: capture, triage, search, health, archive, weekly compile. Learns the vault's own conventions with /vault-init.",
+  "author": {
+    "name": "Hokanosekai",
+    "url": "https://github.com/hokanosekai"
+  },
+  "repository": "https://github.com/hokanosekai/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "vault",
+    "knowledge",
+    "notes",
+    "pkm"
+  ],
+  "userConfig": {
+    "vault_path": {
+      "type": "directory",
+      "title": "Vault path",
+      "description": "Root folder of your Obsidian vault.",
+      "required": true
+    },
+    "profile_path": {
+      "type": "file",
+      "title": "Context profile",
+      "description": "Optional note describing who you are and how you write. Read by writing skills when present."
+    },
+    "qmd_collection": {
+      "type": "string",
+      "title": "qmd collection",
+      "description": "Name of the qmd collection indexing the vault. Ignored when qmd is not installed.",
+      "default": "vault"
+    },
+    "daily_log": {
+      "type": "boolean",
+      "title": "Daily log reminder",
+      "description": "Remind Claude at session start to log significant work into the daily journal.",
+      "default": true
+    }
+  }
+}

@@ -20,6 +20,7 @@ General-purpose Claude Code kit: code audit, authoring helpers for rules, hooks,
 | `code-audit` | Six-phase audit: recon, custom rules, SAST, triage, exploit, report. |
 | `writing-agents`, `writing-flows`, `writing-hooks`, `writing-rules` | Create or update agents, multi-artifact flows, hooks, rules. Each links the official Claude Code docs. `writing-voice` reads the profile from the `voice_profile` option and optional English rules from `voice_rules_en`. |
 | `delegate` | Handoff document for a parallel agent, with a collision map. |
+| `umami-tracking` | Umami 3.x: audit a site into a tracking plan, then wire the tracker and events. References for tracker options, events, features, reports and frameworks. |
 
 ## Hooks
 
